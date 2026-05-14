@@ -5,206 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Design the Next Phone</title>
   <style>
-    :root {
-      --bg1:#fafafa; --bg2:#e8e8e8; --ink:#1d1d1f; --muted:#6e6e73;
-      --card:#fff; --shadow:0 18px 40px rgba(0,0,0,.12);
-    }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-      color:var(--ink); background:linear-gradient(180deg,var(--bg1),var(--bg2));
-      min-height:100vh; padding:12px;
-    }
-    .wrap { max-width:1220px; margin:0 auto; }
-    .top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
-    .title { font-size:clamp(22px,3vw,36px); margin:0; }
-    .price { color:var(--muted); font-weight:600; }
-    .layout { display:grid; grid-template-columns: 1fr 330px; gap:16px; }
-    .stage {
-      background:var(--card); border-radius:18px; box-shadow:var(--shadow);
-      min-height:720px; position:relative; display:flex; align-items:center; justify-content:center;
-      overflow:hidden;
-    }
-    .phone {
-      width:min(340px,70vw); aspect-ratio: 9 / 19;
-      background:#101114; border:10px solid #2b2b2b; border-radius:48px;
-      box-shadow:0 20px 28px rgba(0,0,0,.3); position:relative;
-      transition:border-color .2s ease;
-    }
-    .screen {
-      position:absolute; inset:14px; border-radius:36px; overflow:hidden;
-      background:linear-gradient(135deg,#4facfe,#00f2fe);
-      border:1px solid rgba(255,255,255,.35);
-    }
-    .notch { position:absolute; top:0; left:50%; transform:translateX(-50%); width:130px; height:28px; border-radius:0 0 16px 16px; background:#0f1013; z-index:5; }
-    .dropzone { position:absolute; inset:0; }
-    .part {
-      position:absolute; width:78px; height:78px; border-radius:18px; border:2px dashed #9a9a9a;
-      background:rgba(255,255,255,.75); backdrop-filter: blur(3px);
-      display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:move;
-      user-select:none; touch-action:none;
-    }
-    .part .e { font-size:30px; line-height:1; }
-    .part .t { font-size:11px; color:#4d4d4f; margin-top:4px; }
-
-    .sidebar { background:#fff; border-radius:18px; box-shadow:var(--shadow); padding:12px; }
-    .group { margin-bottom:14px; }
-    .group h3 { margin:0 0 8px; font-size:15px; }
-    .swatches { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
-    .swatch { border-radius:999px; border:2px solid #ddd; width:100%; aspect-ratio:1; cursor:pointer; }
-    .wallpapers { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
-    .wall { border-radius:10px; min-height:48px; border:1px solid #ddd; cursor:pointer; }
-    .items { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-height:300px; overflow:auto; padding-right:2px; }
-    .item { border:1px solid #ddd; background:#f5f5f5; border-radius:12px; text-align:center; padding:8px; cursor:grab; }
-    .item .e { font-size:28px; }
-    .item .t { font-size:11px; margin-top:4px; }
-    .controls { display:flex; flex-wrap:wrap; gap:8px; }
-    button,input[type="text"] {
-      border:1px solid #ddd; border-radius:10px; padding:9px 11px; font:inherit;
-    }
-    button { cursor:pointer; background:#1d1d1f; color:white; border:0; }
-    .secondary { background:#f3f3f3; color:#111; border:1px solid #ddd; }
-
-    .hint { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); color:#666; font-size:14px; background:rgba(255,255,255,.65); padding:8px 10px; border-radius:999px; }
-    @media (max-width:980px){ .layout{grid-template-columns:1fr;} .stage{min-height:540px;} }
+    :root{--bg1:#fafafa;--bg2:#e8e8e8;--ink:#1d1d1f;--muted:#6e6e73;--card:#fff;--shadow:0 18px 40px rgba(0,0,0,.12)}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg1),var(--bg2));min-height:100vh;padding:12px}
+    .wrap{max-width:1220px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.price{color:var(--muted);font-weight:600}
+    .layout{display:grid;grid-template-columns:1fr 330px;gap:16px}.stage{background:var(--card);border-radius:18px;box-shadow:var(--shadow);min-height:720px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .phone{width:min(340px,70vw);aspect-ratio:9/19;background:#101114;border:10px solid #2b2b2b;border-radius:48px;box-shadow:0 20px 28px rgba(0,0,0,.3);position:relative;transition:border-color .2s ease}
+    .screen{position:absolute;inset:14px;border-radius:36px;overflow:hidden;background:linear-gradient(135deg,#4facfe,#00f2fe);border:1px solid rgba(255,255,255,.35)}
+    .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:130px;height:28px;border-radius:0 0 16px 16px;background:#0f1013;z-index:5}.dropzone{position:absolute;inset:0}
+    .part{position:absolute;width:78px;height:78px;border-radius:18px;border:2px dashed #9a9a9a;background:rgba(255,255,255,.75);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:move;user-select:none;touch-action:none}
+    .part .e{font-size:30px;line-height:1}.part .t{font-size:11px;color:#4d4d4f;margin-top:4px}
+    .sidebar{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:12px}.group{margin-bottom:14px}.group h3{margin:0 0 8px;font-size:15px}
+    .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.swatch{border-radius:999px;border:2px solid #ddd;width:100%;aspect-ratio:1;cursor:pointer}
+    .wallpapers{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.wall{border-radius:10px;min-height:48px;border:1px solid #ddd;cursor:pointer}
+    .items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:300px;overflow:auto;padding-right:2px}.item{border:1px solid #ddd;background:#f5f5f5;border-radius:12px;text-align:center;padding:8px;cursor:grab}
+    .item .e{font-size:28px}.item .t{font-size:11px;margin-top:4px}.controls{display:flex;flex-wrap:wrap;gap:8px}
+    button,input[type="text"]{border:1px solid #ddd;border-radius:10px;padding:9px 11px;font:inherit}button{cursor:pointer;background:#1d1d1f;color:#fff;border:0}.secondary{background:#f3f3f3;color:#111;border:1px solid #ddd}
+    .hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#666;font-size:14px;background:rgba(255,255,255,.65);padding:8px 10px;border-radius:999px}
+    @media (max-width:980px){.layout{grid-template-columns:1fr}.stage{min-height:540px}}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <div>
-        <input id="phoneName" type="text" value="The all-new iPhone-ish" maxlength="28" />
-        <div class="price" id="priceLabel">Starting at $399</div>
-      </div>
-      <div class="controls">
-        <button id="randomize">Randomize</button>
-        <button class="secondary" id="clear">Clear Parts</button>
-        <button class="secondary" id="reset">Reset All</button>
-      </div>
-    </div>
-
-    <div class="layout">
-      <section class="stage">
-        <div class="phone" id="phone">
-          <div class="screen" id="screen">
-            <div class="notch"></div>
-            <div class="dropzone" id="dropzone"></div>
-          </div>
-        </div>
-        <div class="hint">Drag parts onto the phone • Double-click a part to remove</div>
-      </section>
-
-      <aside class="sidebar">
-        <div class="group">
-          <h3>Body Color</h3>
-          <div class="swatches" id="swatches"></div>
-        </div>
-        <div class="group">
-          <h3>Wallpaper</h3>
-          <div class="wallpapers" id="wallpapers"></div>
-        </div>
-        <div class="group">
-          <h3>Parts</h3>
-          <div class="items" id="items"></div>
-        </div>
-      </aside>
-    </div>
+<div class="wrap">
+  <div class="top">
+    <div><input id="phoneName" type="text" value="The all-new iPhone-ish" maxlength="28" /><div class="price" id="priceLabel">Starting at $399</div></div>
+    <div class="controls"><button id="randomize">Randomize</button><button class="secondary" id="clear">Clear Parts</button><button class="secondary" id="reset">Reset All</button></div>
   </div>
-
+  <div class="layout">
+    <section class="stage"><div class="phone" id="phone"><div class="screen" id="screen"><div class="notch"></div><div class="dropzone" id="dropzone"></div></div></div><div class="hint">Drag parts to phone • Tap part in list on mobile • Double-click a part to remove</div></section>
+    <aside class="sidebar"><div class="group"><h3>Body Color</h3><div class="swatches" id="swatches"></div></div><div class="group"><h3>Wallpaper</h3><div class="wallpapers" id="wallpapers"></div></div><div class="group"><h3>Parts</h3><div class="items" id="items"></div></div></aside>
+  </div>
+</div>
 <script>
-const colors = ['#2b2b2b','#5b654e','#c41728','#94bade','#fbd2a8','#161d25','#aba0e1','#ffc800','#ff9552','#ffffff'];
-const wallpapers = [
-  'linear-gradient(135deg,#4facfe,#00f2fe)',
-  'linear-gradient(135deg,#8360c3,#2ebf91)',
-  'linear-gradient(135deg,#f77062,#fe5196)',
-  'radial-gradient(circle at 30% 30%,#fff,#8ec5fc,#e0c3fc)'
-];
-const parts = [
-  ['📷','Pro Camera'],['🍎','Apple Logo'],['🔘','Home Button'],['📡','Antenna'],['🕹️','Joystick'],['🔌','Port'],
-  ['🎡','Wheel'],['👑','Crown'],['🛞','Pro Wheel'],['🧿','Eyes'],['🎮','Dpad'],['🛜','5G+']
-];
+const colors=['#2b2b2b','#5b654e','#c41728','#94bade','#fbd2a8','#161d25','#aba0e1','#ffc800','#ff9552','#ffffff'];
+const wallpapers=['linear-gradient(135deg,#4facfe,#00f2fe)','linear-gradient(135deg,#8360c3,#2ebf91)','linear-gradient(135deg,#f77062,#fe5196)','radial-gradient(circle at 30% 30%,#fff,#8ec5fc,#e0c3fc)'];
+const parts=[['📷','Pro Camera'],['🍎','Apple Logo'],['🔘','Home Button'],['📡','Antenna'],['🕹️','Joystick'],['🔌','Port'],['🎡','Wheel'],['👑','Crown'],['🛞','Pro Wheel'],['🧿','Eyes'],['🎮','Dpad'],['🛜','5G+']];
+const phone=document.getElementById('phone'),screen=document.getElementById('screen'),dropzone=document.getElementById('dropzone'),swatches=document.getElementById('swatches'),walls=document.getElementById('wallpapers'),items=document.getElementById('items');
 
-const phone = document.getElementById('phone');
-const screen = document.getElementById('screen');
-const dropzone = document.getElementById('dropzone');
-const swatches = document.getElementById('swatches');
-const walls = document.getElementById('wallpapers');
-const items = document.getElementById('items');
+colors.forEach(c=>{const b=document.createElement('button');b.className='swatch';b.style.background=c;b.title=c;b.onclick=()=>phone.style.borderColor=c;swatches.appendChild(b);});
+wallpapers.forEach(w=>{const b=document.createElement('button');b.className='wall';b.style.background=w;b.onclick=()=>screen.style.background=w;walls.appendChild(b);});
+parts.forEach(([emoji,name])=>{const d=document.createElement('div');d.className='item';d.draggable=true;d.innerHTML=`<div class="e">${emoji}</div><div class="t">${name}</div>`;d.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',JSON.stringify({emoji,name})));d.addEventListener('click',()=>{const r=dropzone.getBoundingClientRect();addPart(emoji,name,r.left+r.width/2,r.top+r.height/2);});items.appendChild(d);});
 
-colors.forEach(c => {
-  const b = document.createElement('button');
-  b.className = 'swatch'; b.style.background = c;
-  b.onclick = () => phone.style.borderColor = c;
-  swatches.appendChild(b);
-});
-
-wallpapers.forEach(w => {
-  const b = document.createElement('button');
-  b.className = 'wall'; b.style.background = w;
-  b.onclick = () => screen.style.background = w;
-  walls.appendChild(b);
-});
-
-parts.forEach(([emoji,name]) => {
-  const d = document.createElement('div');
-  d.className = 'item'; d.draggable = true;
-  d.innerHTML = `<div class="e">${emoji}</div><div class="t">${name}</div>`;
-  d.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', JSON.stringify({emoji,name})));
-  items.appendChild(d);
-});
-
-dropzone.addEventListener('dragover', e => e.preventDefault());
-dropzone.addEventListener('drop', e => {
-  e.preventDefault();
-  const data = JSON.parse(e.dataTransfer.getData('text/plain'));
-  addPart(data.emoji, data.name, e.clientX, e.clientY);
-});
-
-function addPart(emoji, name, cx, cy){
-  const rect = dropzone.getBoundingClientRect();
-  const part = document.createElement('div');
-  part.className = 'part';
-  part.innerHTML = `<div class="e">${emoji}</div><div class="t">${name}</div>`;
-  part.style.left = `${Math.max(0, Math.min(rect.width-78, cx - rect.left - 39))}px`;
-  part.style.top = `${Math.max(0, Math.min(rect.height-78, cy - rect.top - 39))}px`;
-  enableMove(part);
-  dropzone.appendChild(part);
-}
-
-function enableMove(el){
-  let drag=false,ox=0,oy=0;
-  el.onpointerdown = (e)=>{drag=true;ox=e.offsetX;oy=e.offsetY;el.setPointerCapture(e.pointerId);};
-  el.onpointermove = (e)=>{
-    if(!drag) return;
-    const r=dropzone.getBoundingClientRect();
-    el.style.left = `${Math.max(0,Math.min(r.width-el.offsetWidth,e.clientX-r.left-ox))}px`;
-    el.style.top = `${Math.max(0,Math.min(r.height-el.offsetHeight,e.clientY-r.top-oy))}px`;
-  };
-  el.onpointerup = ()=> drag=false;
-  el.ondblclick = ()=> el.remove();
-}
-
-function clearParts(){ dropzone.querySelectorAll('.part').forEach(p=>p.remove()); }
-function resetAll(){
-  clearParts();
-  phone.style.borderColor = '#2b2b2b';
-  screen.style.background = wallpapers[0];
-  document.getElementById('phoneName').value = 'The all-new iPhone-ish';
-}
-
-document.getElementById('clear').onclick = clearParts;
-document.getElementById('reset').onclick = resetAll;
-document.getElementById('randomize').onclick = () => {
-  clearParts();
-  phone.style.borderColor = colors[Math.floor(Math.random()*colors.length)];
-  screen.style.background = wallpapers[Math.floor(Math.random()*wallpapers.length)];
-  for(let i=0;i<5;i++){
-    const [emoji,name] = parts[Math.floor(Math.random()*parts.length)];
-    const r = dropzone.getBoundingClientRect();
-    addPart(emoji,name,r.left+Math.random()*r.width,r.top+Math.random()*r.height);
-  }
-  document.getElementById('priceLabel').textContent = `Starting at $${399 + Math.floor(Math.random()*900)}`;
-};
+dropzone.addEventListener('dragover',e=>e.preventDefault());dropzone.addEventListener('drop',e=>{e.preventDefault();const data=JSON.parse(e.dataTransfer.getData('text/plain'));addPart(data.emoji,data.name,e.clientX,e.clientY);});
+function addPart(emoji,name,cx,cy){const rect=dropzone.getBoundingClientRect();const part=document.createElement('div');part.className='part';part.innerHTML=`<div class="e">${emoji}</div><div class="t">${name}</div>`;part.style.left=`${Math.max(0,Math.min(rect.width-78,cx-rect.left-39))}px`;part.style.top=`${Math.max(0,Math.min(rect.height-78,cy-rect.top-39))}px`;enableMove(part);dropzone.appendChild(part)}
+function enableMove(el){let drag=false,ox=0,oy=0;el.onpointerdown=e=>{drag=true;ox=e.offsetX;oy=e.offsetY;el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(!drag)return;const r=dropzone.getBoundingClientRect();el.style.left=`${Math.max(0,Math.min(r.width-el.offsetWidth,e.clientX-r.left-ox))}px`;el.style.top=`${Math.max(0,Math.min(r.height-el.offsetHeight,e.clientY-r.top-oy))}px`};el.onpointerup=()=>drag=false;el.ondblclick=()=>el.remove()}
+function clearParts(){dropzone.querySelectorAll('.part').forEach(p=>p.remove())}
+function resetAll(){clearParts();phone.style.borderColor='#2b2b2b';screen.style.background=wallpapers[0];document.getElementById('phoneName').value='The all-new iPhone-ish';document.getElementById('priceLabel').textContent='Starting at $399'}
+document.getElementById('clear').onclick=clearParts;document.getElementById('reset').onclick=resetAll;document.getElementById('randomize').onclick=()=>{clearParts();phone.style.borderColor=colors[Math.floor(Math.random()*colors.length)];screen.style.background=wallpapers[Math.floor(Math.random()*wallpapers.length)];for(let i=0;i<5;i++){const [emoji,name]=parts[Math.floor(Math.random()*parts.length)];const r=dropzone.getBoundingClientRect();addPart(emoji,name,r.left+Math.random()*r.width,r.top+Math.random()*r.height)}document.getElementById('priceLabel').textContent=`Starting at $${399+Math.floor(Math.random()*900)}`}
 </script>
 </body>
 </html>
